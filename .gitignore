@@ -9,3 +9,4 @@ __pycache__/
 .coverage
 htmlcov/
 PROMPTS.md
+coverage.xml
