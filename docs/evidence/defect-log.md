@@ -8,7 +8,7 @@ Summary of defects found by Q4 testing. Full details, evidence and root cause ar
 | [#15](https://github.com/eoindn/ai-app/issues/15) | 500 responses missing `X-Request-ID` header | REQ-DATA-06 | Low | S6 fault injection | `698a583` | Open | | `test_s5_s12_hardening.py::test_500_carries_request_id_header` |
 | [#16](https://github.com/eoindn/ai-app/issues/16) | Search cannot find accented names, even typed exactly | REQ-INV-07 | Medium | S12 input tests | `698a583` | Open | | `test_s5_s12_hardening.py::test_search_treats_input_as_literal_text` (3 accented cases) |
 | [#19](https://github.com/eoindn/ai-app/issues/19) | Server stalls for 30 s and fails when 16+ requests arrive at once | None direct (blocks REQ-BOOK-16 above 15) | **High** | D1 concurrency experiment, then cliff probe | `26389a3` | Open | | `test_d1_concurrent_booking.py::test_exactly_one_booking_wins[N=20]`, `[N=50]` |
-| [#23](https://github.com/eoindn/ai-app/issues/23) | Bookings table overflows phone screens; Cancel unreachable in Chrome | None in SPEC (WCAG 2.2 SC 1.4.10; blocks REQ-BOOK-13 on phones) | Medium | C2 mobile tests | uncommitted on `test/5-nfr-reliability` at `2cc4d71` | Open | | `test_c1_c2_browsers.py::test_c2_page_fits_phone_width` (`/bookings` cases) |
+| [#23](https://github.com/eoindn/ai-app/issues/23) | Bookings table overflows phone screens; Cancel unreachable in Chrome | None in SPEC (WCAG 2.2 SC 1.4.10; blocks REQ-BOOK-13 on phones) | Medium | C2 mobile tests | `f8a731f` | Open | | `test_c1_c2_browsers.py::test_c2_page_fits_phone_width` (`/bookings` cases) |
 
 ## Status key
 Open → Triaged (team agreed severity and owner) → In fix (`fix/` branch) → Fixed (PR merged, regression test passes) → Closed
