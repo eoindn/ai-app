@@ -163,3 +163,137 @@ usability and accessibility testing, written from the spec before running sessio
 
 
 ### Notes
+
+
+
+
+## LH-05 = booking boundaries and clashes
+
+**Mission**: Explore the booking form with boundary times, invalid input and clashing slots to discover whether invalid or double bookings are accepted and valid ones are refused.
+
+**Req IDs**: REQ-BOOK-02, 03, 04, 05, 06, 07, 16
+
+**Risks**: Two people book the same equipment at the same time, bookings outside the rules are saved, or valid bookings are rejected at the boundaries.
+
+**Role**: academic, technician.
+**data**: Fresh seed data.
+
+### Ideas to try (expected results from the spec):
+|#|Action|Role|REQ|Expected|
+|---|---|---|---|---|
+|1|Book with end equal to start, then end before start|academic|BOOK-02|422, names the end field|
+|2|Book for 15 minutes|academic|BOOK-03|422|
+|3|Book for exactly 30 minutes, then exactly 8 hours|academic|BOOK-03|Both accepted|
+|4|Book for 8 hours 15 minutes|academic|BOOK-03|422|
+|5|Book a start time of 10:10|academic|BOOK-04|422|
+|6|Book a start time just in the past|academic|BOOK-05|422, names the start field|
+|7|Book just under 30 days ahead, then just over|academic|BOOK-06|Under accepted, over 422|
+|8|Book a slot starting exactly when another booking ends|academic|BOOK-07|Accepted|
+|9|Overlap an existing booking at its start, at its end, inside it and around it|technician|BOOK-07|409 for each|
+|10|Cancel a booking, then book the same slot again|academic|BOOK-07|Accepted|
+|11|Double-click the submit button|academic|BOOK-16|Only one booking created|
+|12|Submit the same slot from two browsers at once|academic and technician|BOOK-16|One succeeds, one gets 409|
+
+### Session Details
+
+
+### Notes
+
+
+
+## LH-06 = equipment status and bookings
+
+**Mission**: Explore equipment status changes while bookings and faults exist to discover inconsistent states, bookings that should have been cancelled or blocked, and unclear feedback.
+
+**Req IDs**: REQ-STAT-02, 03, 05, 06, 07, REQ-BOOK-08, 09
+
+**Risks**: Equipment ends up in the wrong status, people keep bookings for unusable equipment, or unsafe equipment can still be booked.
+
+**Role**: admin, technician, academic.
+**data**: Fresh seed data.
+
+### Ideas to try (expected results from the spec):
+|#|Action|Role|REQ|Expected|
+|---|---|---|---|---|
+|1|Take equipment out of service with a reason of 4 characters, then 501|technician|STAT-06|422, status unchanged|
+|2|Take equipment with a future booking out of service with a valid reason|technician|STAT-06|Status OUT_OF_SERVICE, booking CANCELLED with reason EQUIPMENT_OUT_OF_SERVICE|
+|3|Book equipment that is out of service|academic|BOOK-08|409|
+|4|Return equipment to service|technician|STAT-03|403, status unchanged|
+|5|Return equipment to service|admin|STAT-02|Status AVAILABLE|
+|6|Check out equipment before its booking has started|technician|STAT-05|409|
+|7|Check out equipment during its booking, then return it|technician|STAT-02, 05|BOOKED, then AVAILABLE|
+|8|Repeat a change from an out-of-date tab (for example return twice)|technician|STAT-02|409 ILLEGAL_TRANSITION, status unchanged|
+|9|Report a HIGH fault, then try to book that equipment|academic|BOOK-09|409|
+|10|Resolve that fault, then book again|technician, academic|BOOK-09|Booking accepted|
+|11|Book equipment with only a LOW or MEDIUM open fault|academic|BOOK-09|Accepted|
+|12|Open the status history after several changes|technician|STAT-07|Newest first, with from, to, event, user, time and reason|
+
+### Session Details
+
+
+### Notes
+
+
+## LH-07 = maintenance lifecycle and overdue
+
+**Mission**: Explore maintenance scheduling, assignment and completion as admin and technician to discover wrong overdue flags, illegal status changes and equipment stuck in the wrong status.
+
+**Req IDs**: REQ-MAINT-02, 03, 04, 05, 06, 07, 08, REQ-DATA-05
+
+**Risks**: Overdue work is not flagged, the wrong person works a task, or the task and equipment status stop matching.
+
+**Role**: admin, technician (two different technicians).
+**data**: Fresh seed data.
+
+### Ideas to try (expected results from the spec):
+|#|Action|Role|REQ|Expected|
+|---|---|---|---|---|
+|1|Schedule a task with a due date of yesterday|admin|MAINT-03|422|
+|2|Schedule a task due today|admin|MAINT-03, 08|Accepted, not overdue|
+|3|Look at seeded tasks with past due dates|admin|MAINT-08|SCHEDULED or IN_PROGRESS show overdue, COMPLETED and CANCELLED do not|
+|4|Assign a task to an academic or admin|admin|MAINT-02|422, names the technician field|
+|5|Start a task assigned to another technician|technician|MAINT-05|403|
+|6|Start a task on equipment that is BOOKED|technician|MAINT-05|409 ILLEGAL_TRANSITION, task and equipment unchanged|
+|7|Start a task on AVAILABLE equipment|technician|MAINT-05|Task IN_PROGRESS, equipment UNDER_MAINTENANCE|
+|8|Complete that task|technician|MAINT-06|Task COMPLETED, equipment AVAILABLE|
+|9|Take equipment out of service during a task, then complete the task|technician|MAINT-06|Task COMPLETED, equipment stays OUT_OF_SERVICE|
+|10|Cancel a task that is IN_PROGRESS|admin|MAINT-07|409 ILLEGAL_TRANSITION|
+|11|Reassign a COMPLETED task|admin|MAINT-04|409 ILLEGAL_TRANSITION|
+
+### Session Details
+
+
+### Notes
+
+
+## LH-08 = equipment search and inventory forms
+
+**Mission**: Explore equipment search and the create, edit and delete actions with unusual input to discover wrong search results, bad records and unsafe deletes.
+
+**Req IDs**: REQ-INV-01, 02, 03, 05, 06, 07, 08
+
+**Risks**: Duplicate or badly formed records are saved, equipment can't be found, or deleting removes history that should be kept.
+
+**Role**: admin, academic (search).
+**data**: Fresh seed data.
+
+### Ideas to try (expected results from the spec):
+|#|Action|Role|REQ|Expected|
+|---|---|---|---|---|
+|1|Create equipment with valid details|admin|INV-01|201, status AVAILABLE|
+|2|Create with IDs eq-00001, EQ-1 and EQ-000001|admin|INV-01|422 for each|
+|3|Create with an ID that already exists|admin|INV-02|409|
+|4|Create with a name of two letters padded with spaces|admin|INV-01|422|
+|5|Edit the name and location|admin|INV-05|Saved, equipment ID cannot be changed|
+|6|Search by part of an ID, name and location in mixed case|academic|INV-07|Matching records shown, sorted by equipment ID|
+|7|Search for % or _ or quotes|academic|INV-07|Treated as ordinary text, no error|
+|8|Search for something that doesn't exist|academic|INV-07|Clear "no results", total 0|
+|9|Filter by each status, with and without a search term|academic|INV-07|Only matching status shown|
+|10|Change limit and offset in the URL to 0, 101 and -1|academic|INV-08|limit 0 and 101 give 422, offset -1 gives 422|
+|11|Delete equipment that only has a cancelled booking|admin|INV-06|409, equipment kept|
+|12|Delete new equipment with no bookings, faults or tasks|admin|INV-06|Deleted (204)|
+
+### Session Details
+
+
+### Notes
