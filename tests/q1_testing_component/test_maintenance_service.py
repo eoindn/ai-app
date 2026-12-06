@@ -15,8 +15,8 @@ from sqlalchemy.orm import Session
 
 from app.clock import FixedClock
 from app.domain.enums import EquipmentStatus, MaintenanceStatus, Role
-from app.domain.errors import Forbidden, IllegalTransition, ValidationFailed
-from app.repositories.models import User
+from app.domain.errors import Forbidden, IllegalTransition, NotFound, ValidationFailed
+from app.repositories.models import MaintenanceTask, User
 from app.services import maintenance as maintenance_service
 from app.services.context import Actor
 
@@ -197,6 +197,48 @@ class TestCompleteAtomicWithEquipmentStatus:
 
         completed = maintenance_service.complete(db, clock, tech2, task.id, None)
         assert completed.status == MaintenanceStatus.COMPLETED
+
+
+class TestCompleteRollsBackOnFailure:
+    """REQ-DATA-05: completing a task changes the task and the equipment together, so if the
+    commit fails neither change may survive. The failure is injected by making commit() raise."""
+
+    def test_failed_commit_leaves_task_in_progress_and_equipment_under_maintenance(
+        self,
+        db: Session,
+        clock: FixedClock,
+        admin: Actor,
+        tech: Actor,
+        make_equipment: object,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        equipment = make_equipment()  # type: ignore[operator]
+        task = maintenance_service.schedule(
+            db, clock, admin, equipment.equipment_id, "Calibration", None, clock.now().date(), tech.id
+        )
+        maintenance_service.start(db, clock, tech, task.id)
+
+        def failing_commit() -> None:
+            raise RuntimeError("simulated database failure")
+
+        monkeypatch.setattr(db, "commit", failing_commit)
+        with pytest.raises(RuntimeError):
+            maintenance_service.complete(db, clock, tech, task.id, "All done")
+        monkeypatch.undo()
+
+        db.expire_all()
+        reloaded = db.get(MaintenanceTask, task.id)
+        assert reloaded is not None
+        assert reloaded.status == MaintenanceStatus.IN_PROGRESS
+        assert reloaded.completed_at is None
+        assert equipment_status(db, equipment.equipment_id) == EquipmentStatus.UNDER_MAINTENANCE
+
+
+class TestGetTask:
+    def test_unknown_task_is_not_found(self, db: Session, admin: Actor) -> None:
+        """Error contract (SPEC 1.3): unknown ID -> 404."""
+        with pytest.raises(NotFound):
+            maintenance_service.get(db, admin, 999_999)
 
 
 class TestReassignment:

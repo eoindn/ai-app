@@ -134,6 +134,37 @@ class TestCheckOut:
             )
 
 
+class TestManualEventGuards:
+    """REQ-STAT-04: maintenance-only events are rejected here; REQ-STAT-03: role is checked per event."""
+
+    @pytest.mark.parametrize("event", [StatusEvent.START_MAINTENANCE, StatusEvent.COMPLETE_MAINTENANCE])
+    def test_maintenance_only_events_are_a_validation_error(
+        self, event: StatusEvent, db: Session, clock: FixedClock, admin: Actor, make_equipment: object
+    ) -> None:
+        equipment = make_equipment()  # type: ignore[operator]
+
+        with pytest.raises(ValidationFailed) as exc:
+            equipment_service.change_status(db, clock, admin, equipment.equipment_id, event)
+
+        assert exc.value.field == "event"
+        db.expire_all()
+        assert equipment.status == EquipmentStatus.AVAILABLE
+
+    def test_technician_cannot_return_equipment_to_service(
+        self, db: Session, clock: FixedClock, tech: Actor, make_equipment: object
+    ) -> None:
+        """T8 is admin-only: a technician passes the general status permission but not this event."""
+        equipment = make_equipment(status=EquipmentStatus.OUT_OF_SERVICE)  # type: ignore[operator]
+
+        with pytest.raises(Forbidden):
+            equipment_service.change_status(
+                db, clock, tech, equipment.equipment_id, StatusEvent.RETURN_TO_SERVICE
+            )
+
+        db.expire_all()
+        assert equipment.status == EquipmentStatus.OUT_OF_SERVICE
+
+
 class TestTakeOutOfServiceCascade:
     """REQ-STAT-06: future CONFIRMED bookings are cancelled in the same transaction."""
 

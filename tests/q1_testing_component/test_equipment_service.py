@@ -54,6 +54,23 @@ class TestCreate:
             equipment_service.create(db, clock, tech, "EQ-80004", "Scope", "Lab 1", None)
 
 
+class TestGet:
+    """REQ-INV-04: any authenticated user can view one record; unknown ID -> 404."""
+
+    @pytest.mark.parametrize("viewer_fixture", ["admin", "tech", "academic"])
+    def test_every_role_can_view_a_record(
+        self, request: pytest.FixtureRequest, viewer_fixture: str, db: Session, make_equipment: object
+    ) -> None:
+        equipment = make_equipment()  # type: ignore[operator]
+        viewer: Actor = request.getfixturevalue(viewer_fixture)
+
+        assert equipment_service.get_equipment(db, viewer, equipment.equipment_id).id == equipment.id
+
+    def test_unknown_equipment_is_not_found(self, db: Session, academic: Actor) -> None:
+        with pytest.raises(NotFound):
+            equipment_service.get_equipment(db, academic, "EQ-00000")
+
+
 class TestUpdate:
     def test_partial_update_leaves_other_fields_untouched(
         self, db: Session, clock: FixedClock, admin: Actor, make_equipment: object
@@ -67,6 +84,31 @@ class TestUpdate:
         assert updated.name == "New name"
         assert updated.location == "Original lab"
         assert updated.updated_at == clock.now()
+
+    def test_location_and_description_can_be_updated(
+        self, db: Session, clock: FixedClock, admin: Actor, make_equipment: object
+    ) -> None:
+        """REQ-INV-05."""
+        equipment = make_equipment(name="Keep me")  # type: ignore[operator]
+
+        updated = equipment_service.update(
+            db, clock, admin, equipment.equipment_id, {"location": "New lab", "description": "New text"}
+        )
+
+        db.expire_all()
+        assert updated.location == "New lab"
+        assert updated.description == "New text"
+        assert updated.name == "Keep me"
+
+    def test_updating_description_to_empty_stores_null(
+        self, db: Session, clock: FixedClock, admin: Actor, make_equipment: object
+    ) -> None:
+        """REQ-INV-05 / section 6.2: an empty description is stored as null, not as ''."""
+        equipment = make_equipment(description="Old text")  # type: ignore[operator]
+
+        updated = equipment_service.update(db, clock, admin, equipment.equipment_id, {"description": ""})
+
+        assert updated.description is None
 
     def test_empty_changes_returns_unchanged_and_does_not_touch_updated_at(
         self, db: Session, clock: FixedClock, admin: Actor, make_equipment: object
