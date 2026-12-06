@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 
@@ -73,9 +74,21 @@ KNOWN_DEFECTS: dict[str, int] = {
 }
 
 
+# Defects that only show on Linux (they pass on macOS, so a plain strict xfail would fail there).
+LINUX_ONLY_DEFECTS: dict[str, int] = {
+    _C2 + "test_c2_page_fits_phone_width[chromium-/equipment-iPhone 13]": 51,
+    _C2 + "test_c2_page_fits_phone_width[chromium-/equipment-Pixel 5]": 51,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/equipment-iPhone 13]": 51,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/equipment-Pixel 5]": 51,
+}
+
+
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    on_linux = sys.platform.startswith("linux")
     for item in items:
         issue = KNOWN_DEFECTS.get(item.nodeid)
+        if issue is None and on_linux:
+            issue = LINUX_ONLY_DEFECTS.get(item.nodeid)
         if issue is not None:
             item.add_marker(pytest.mark.xfail(strict=True, reason=f"open defect #{issue}"))
 
