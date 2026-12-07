@@ -74,8 +74,8 @@ def login(body: LoginIn, request: Request, db: DbDep, clock: ClockDep) -> Respon
 
 
 @router.post("/auth/logout", status_code=204)
-def logout(request: Request, db: DbDep) -> Response:
-    """REQ-ROLE-03."""
+def logout(request: Request, _actor: ActorDep, db: DbDep) -> Response:
+    """REQ-ROLE-03. Requires a session like every other /api route (REQ-ROLE-01, #13)."""
     auth_service.logout(db, request.cookies.get(SESSION_COOKIE))
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, path="/")
