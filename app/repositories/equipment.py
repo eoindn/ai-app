@@ -5,6 +5,7 @@ from __future__ import annotations
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.db import fits_sqlite_integer
 from app.domain.enums import EquipmentStatus
 from app.repositories.models import Booking, Equipment, Fault, MaintenanceTask, StatusChange
 
@@ -14,6 +15,8 @@ def get_by_public_id(db: Session, equipment_id: str) -> Equipment | None:
 
 
 def get(db: Session, pk: int) -> Equipment | None:
+    if not fits_sqlite_integer(pk):
+        return None
     return db.get(Equipment, pk)
 
 

@@ -7,11 +7,14 @@ from datetime import datetime
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app.db import fits_sqlite_integer
 from app.domain.enums import Role
 from app.repositories.models import User, UserSession
 
 
 def get(db: Session, user_id: int) -> User | None:
+    if not fits_sqlite_integer(user_id):
+        return None
     return db.get(User, user_id)
 
 

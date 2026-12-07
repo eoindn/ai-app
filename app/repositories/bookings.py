@@ -7,11 +7,14 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db import fits_sqlite_integer
 from app.domain.enums import BookingStatus
 from app.repositories.models import Booking
 
 
 def get(db: Session, booking_id: int) -> Booking | None:
+    if not fits_sqlite_integer(booking_id):
+        return None
     return db.get(Booking, booking_id)
 
 

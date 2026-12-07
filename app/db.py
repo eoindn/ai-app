@@ -36,6 +36,16 @@ class UTCDateTime(TypeDecorator[datetime]):
         return value.replace(tzinfo=UTC)
 
 
+SQLITE_INT_MIN = -(2**63)
+SQLITE_INT_MAX = 2**63 - 1
+
+
+def fits_sqlite_integer(value: int) -> bool:
+    """REQ-DATA-04 (#38): SQLite INTEGER is 64-bit signed. Binding a wider Python int raises
+    OverflowError, so callers treat out-of-range IDs as "no such row" instead of crashing."""
+    return SQLITE_INT_MIN <= value <= SQLITE_INT_MAX
+
+
 def make_engine(database_url: str) -> Engine:
     kwargs: dict[str, Any] = {"connect_args": {"check_same_thread": False}}
     if database_url in ("sqlite://", "sqlite:///:memory:"):

@@ -5,11 +5,14 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db import fits_sqlite_integer
 from app.domain.enums import MaintenanceStatus
 from app.repositories.models import MaintenanceTask
 
 
 def get(db: Session, task_id: int) -> MaintenanceTask | None:
+    if not fits_sqlite_integer(task_id):
+        return None
     return db.get(MaintenanceTask, task_id)
 
 
@@ -31,5 +34,7 @@ def list_tasks(
     if equipment_pk is not None:
         stmt = stmt.where(MaintenanceTask.equipment_pk == equipment_pk)
     if assigned_technician_id is not None:
+        if not fits_sqlite_integer(assigned_technician_id):
+            return []
         stmt = stmt.where(MaintenanceTask.assigned_technician_id == assigned_technician_id)
     return list(db.scalars(stmt))

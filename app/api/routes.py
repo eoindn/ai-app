@@ -33,6 +33,7 @@ from app.api.schemas import (
     UserCreateIn,
     UserOut,
 )
+from app.db import SQLITE_INT_MAX
 from app.domain.enums import EquipmentStatus, FaultSeverity, FaultStatus, MaintenanceStatus, Role
 from app.services import auth as auth_service
 from app.services import bookings as booking_service
@@ -114,7 +115,7 @@ def search_equipment(
     q: Annotated[str | None, Query(max_length=100)] = None,
     status: EquipmentStatus | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
-    offset: Annotated[int, Query(ge=0)] = 0,
+    offset: Annotated[int, Query(ge=0, le=SQLITE_INT_MAX)] = 0,
 ) -> EquipmentPage:
     """REQ-INV-07, REQ-INV-08."""
     total, items = equipment_service.search(db, actor, q.strip() if q else None, status, limit, offset)
