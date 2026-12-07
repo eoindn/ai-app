@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from typing import Annotated
 
 from fastapi import Depends, Request
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.clock import Clock
@@ -39,7 +40,11 @@ ClockDep = Annotated[Clock, Depends(get_clock)]
 
 async def get_optional_actor(request: Request, db: DbDep, clock: ClockDep) -> Actor | None:
     # async on purpose: context vars set here are inherited by the (threadpool) endpoint.
-    user = auth_service.user_for_token(db, clock, request.cookies.get(SESSION_COOKIE))
+    # The DB lookup itself must not block the event loop: with the 15-connection pool full,
+    # a blocked loop cannot let the holders finish, and everything stalls for 30 s (#19).
+    user = await run_in_threadpool(
+        auth_service.user_for_token, db, clock, request.cookies.get(SESSION_COOKIE)
+    )
     if user is None:
         return None
     request.state.user_id = user.id
