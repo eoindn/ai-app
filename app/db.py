@@ -36,6 +36,13 @@ class UTCDateTime(TypeDecorator[datetime]):
         return value.replace(tzinfo=UTC)
 
 
+CASEFOLD_SQL_FUNCTION = "lemms_casefold"
+
+
+def _casefold(value: str | None) -> str | None:
+    return None if value is None else value.casefold()
+
+
 def make_engine(database_url: str) -> Engine:
     kwargs: dict[str, Any] = {"connect_args": {"check_same_thread": False}}
     if database_url in ("sqlite://", "sqlite:///:memory:"):
@@ -47,6 +54,8 @@ def make_engine(database_url: str) -> Engine:
         cursor = dbapi_conn.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()
+        # SQLite's built-in lower() folds ASCII only; search needs full Unicode (REQ-INV-07, #16).
+        dbapi_conn.create_function(CASEFOLD_SQL_FUNCTION, 1, _casefold, deterministic=True)
 
     return engine
 

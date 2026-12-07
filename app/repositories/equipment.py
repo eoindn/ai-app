@@ -5,6 +5,7 @@ from __future__ import annotations
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.db import CASEFOLD_SQL_FUNCTION
 from app.domain.enums import EquipmentStatus
 from app.repositories.models import Booking, Equipment, Fault, MaintenanceTask, StatusChange
 
@@ -26,16 +27,18 @@ def add(db: Session, equipment: Equipment) -> Equipment:
 def search(
     db: Session, q: str | None, status: EquipmentStatus | None, limit: int, offset: int
 ) -> tuple[int, list[Equipment]]:
+    """REQ-INV-07: case-insensitive substring match, Unicode-aware on both sides (#16)."""
     stmt = select(Equipment)
     if q:
+        fold = getattr(func, CASEFOLD_SQL_FUNCTION)
         # Escape LIKE wildcards so '%' and '_' in q are matched literally.
-        escaped = q.lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        escaped = q.casefold().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         pattern = f"%{escaped}%"
         stmt = stmt.where(
             or_(
-                func.lower(Equipment.equipment_id).like(pattern, escape="\\"),
-                func.lower(Equipment.name).like(pattern, escape="\\"),
-                func.lower(Equipment.location).like(pattern, escape="\\"),
+                fold(Equipment.equipment_id).like(pattern, escape="\\"),
+                fold(Equipment.name).like(pattern, escape="\\"),
+                fold(Equipment.location).like(pattern, escape="\\"),
             )
         )
     if status is not None:
