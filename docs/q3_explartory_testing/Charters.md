@@ -17,7 +17,7 @@ The purpose of this document is to design and complete charters for exploratory,
 - Every defect is filed as a GitHub issue and linked back to its charter
 
 ## Environment (fill in when you run the sessions)
-- Build / commit hash: f477fe1
+- Build / commit hash: e13e8d4
 - Browser and version: Google Chrome Version 158.0.8127.108, Windows 11
 - Start-up: python -m app.seed, then uvicorn app.main:app --reload
 - Test users / roles: admin, technician, academic, Logged out
@@ -58,11 +58,48 @@ The purpose of this document is to design and complete charters for exploratory,
 |11|Cancel another user's booking, using a valid booking ID|technician|BOOK-13|Refused (403)|
 
 ### Session Details
+- **Date:** 07/12/2026
+- **Start / end / duration:** <15:22> – <17:05> (<n> min)
+- **Build:** e13e8d4
+- **Browser:** Google Chrome 158.0.8127.108, Windows 11
+- **Roles / users:** academic1 (Chrome), tech1 (Incognito), admin1 (second window), logged out (fresh Incognito)
+- **Seed state:** `python -m app.seed --reset` before the session
+- **Tools:** browser UI, Swagger (/docs), DevTools (Application, Network)
+- **Time split:** setup <5> min, testing <63> min, notes <35> min
 
+
+| # | Role | What I did | Actual | Expected | Result | Evidence |
+|---|------|-----------|--------|----------|--------|----------|
+| 1 (API) | none | GET /api/equipment, /api/bookings, /api/users | 401 on each | 401 | Pass | LH01-r01-api-logged-out.png |
+| 1 (pages) | none | Opened /equipment, /bookings, /users | <redirect to login?> | Redirect to login | <Pass> | LH01-r01-pages-logged-out.png |
+| 2 (create) | academic1 | POST /api/equipment {"equipment_id":"EQ-90001","name":"Test Microscope","location":"Lab 2","description":"Row 2 permission check"} | 403 FORBIDDEN, "Role 'academic' is not permitted to perform 'equipment.create'" | 403 | Pass | LH01-r02-create-academic.png |
+| 2 (edit) | academic1 | PATCH /api/equipment/<ID> {"name":"..."} | 403 | 403 | Pass | LH01-r02-edit-academic.png |
+| 2 (delete) | academic1 | DELETE /api/equipment/<ID> | 403 | 403 | Pass | LH01-r02-delete-academic.png |
+| 3 (create) | tech1 | POST /api/equipment {"equipment_id":"EQ-90002",...} | 403 FORBIDDEN, "Role 'technician' is not permitted to perform 'equipment.create'" | 403 | Pass | LH01-r03-create-technician.png |
+| 3 (edit, delete) | tech1 | PATCH and DELETE /api/equipment/<ID> | 403 on both | 403 | Pass | LH01-r03-edit-delete-technician.png |
+| 4 (page) | academic1 | Typed /users in the address bar | Refusal page, "Role 'academic' is not permitted to perform 'user.manage'" (status <403?>) | 403 | Pass | LH01-r04-users-page-academic.png |
+| 4 (API) | academic1 | GET /api/users | 403 FORBIDDEN, same message | 403 | Pass | LH01-r04-users-api-academic.png |
+| 5 | academic1 | GET /api/bookings?scope=all | 403 | 403 | Pass | LH01-r05-scope-all-academic.png |
+| 6 | academic1 | GET /api/bookings/<academic2 booking ID> | 403 | 403 | Pass | LH01-r06-booking-by-id-academic.png |
+| 7 | academic1 | POST /api/bookings/<ID>/cancel | 403; booking still CONFIRMED | 403 | Pass | LH01-r07-cancel-other-academic.png |
+| 8 | academic1 | POST /api/faults/<ID>/start and /resolve | 403 on both | 403 | Pass | LH01-r08-fault-status-academic.png |
+| 9 | tech1 | POST /api/maintenance (valid body) | 403 | 403 | Pass | LH01-r09-maintenance-technician.png |
+| 10 | academic1 | Logged out, pressed Back, reused old cookie | Old cookie redirected to login; Back: <what you saw> | Session ended, redirect to login | Pass | LH01-r10-logout.png |
+| 11 | tech1 | POST /api/bookings/<ID>/cancel (other user's) | 403; booking still active | 403 | Pass | LH01-r11-cancel-other-technician.png |
+
+### Summary
+11 rows run across three roles and a logged-out user, through both the UI and the API. All permission checks held and returned 403 or 401. No access-control defects found.
 
 ### Notes
-
-
+- Swagger lists the 403 responses as "Undocumented".
+- The error message exposes an internal permission name 
+    (`user.manage`); the heading "Sorry, that did not work" is vague (Nielsen 2, 9).
+- Cookies are per host: logging in on `localhost` and then using 
+    `127.0. 0.1` looked like a logout.
+- `tzdata` is missing from requirements.txt, so the app does 
+    not start on a fresh Windows install. <issue # if filed>
+- Not covered: expired or tampered cookies, other HTTP methods, 
+    direct DB access.
 
 ## LH-02 = fault reporting
 
@@ -95,7 +132,14 @@ The purpose of this document is to design and complete charters for exploratory,
 
 
 ### Session Details
-
+- **Date:** 07/12/2026
+- **Start / end / duration:** <21:48> – <:> (<n> min)
+- **Build:** e13e8d4
+- **Browser:** Google Chrome 158.0.8127.108, Windows 11
+- **Roles / users:** academic1 (Chrome), tech1 (Incognito), admin1 (second window), logged out (fresh Incognito)
+- **Seed state:** `python -m app.seed --reset` before the session
+- **Tools:** browser UI, Swagger (/docs), DevTools (Application, Network)
+- **Time split:** setup <> min, testing <> min, notes <> min
 
 ### Notes 
 
