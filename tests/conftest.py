@@ -59,7 +59,6 @@ _C2 = "tests/q4_nfr/compatibility/test_c1_c2_browsers.py::"
 KNOWN_DEFECTS: dict[str, int] = {
     _S2 + "test_api_requires_session[POST /api/auth/logout]": 13,
     _S2 + "test_api_rejects_forged_session_cookie[POST /api/auth/logout]": 13,
-    _S12 + "test_500_carries_request_id_header": 15,
     _S12 + "test_search_treats_input_as_literal_text[\\xe9quipement]": 16,
     _S12 + "test_search_treats_input_as_literal_text[\\xc9quipement]": 16,
     _S12 + "test_search_treats_input_as_literal_text[\\xc9QUIPEMENT]": 16,
