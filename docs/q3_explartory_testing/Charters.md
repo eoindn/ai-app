@@ -274,9 +274,46 @@ accidently resolved row 11 during row 13 prep
 |12|Submit the same slot from two browsers at once|academic and technician|BOOK-16|One succeeds, one gets 409|
 
 ### Session Details
+- **Date:** 08/12/2026
+- **Start / end / duration:** 00:30 – <01:30> (<60> min) 
+- **Build:** e13e8d4
+- **Browser:** Google Chrome 158.0.8127.108, Windows 11
+- **Roles / users:** academic1 (Chrome), tech1 (Incognito), admin1 (second window), logged out (fresh Incognito)
+- **Seed state:** reseeded with `python -m app.seed --reset` between LH-02 and LH-05, so the LH-02 faults no longer exist
+- **Tools:** browser UI, Swagger (/docs), DevTools (Application, Network)
+- **Time split:** setup <5> min, testing <40> min, notes <15> min
 
+| # | Role | What I did | Actual | Expected | Result | Evidence |
+|---|------|-----------|--------|----------|--------|----------|
+| 0 (extra) | academic1 | POST /api/bookings EQ-00001, 2026-12-09 10:00–11:00 (overlaps seed booking 09:00–11:00) | 409 CONFLICT, "already booked" | 409 | Pass | table only |
+| 1a | academic1 | EQ-00001, 2026-12-15, start = end = 10:00Z | 422 (field named: <end?>) | 422, names `end` | Pass | table only |
+| 1b | academic1 | EQ-00001, end 09:00Z before start 10:00Z | 422 (field named: <end?>) | 422, names `end` | Pass | table only |
+| 2 | academic1 | EQ-00001, 10:00–10:15 (15 min) | 422 | 422 | Pass | table only |
+| 3a | academic1 | EQ-00001, 10:00–10:30 (30 min), booking 7 | 201 | 201 | Pass | table only |
+| 3b | academic1 | EQ-00001, 12:00–20:00 (8 h), booking 8 | 201 | 201 | Pass | table only |
+| 4 | academic1 | EQ-00002, 10:00–18:15 (8 h 15 min) | 422 | 422 | Pass | table only |
+| 5 | academic1 | EQ-00002, start 10:10 <and seconds / fractional-second variants, if tried> | 422 | 422 | Pass | table only |
+| 5 (extra) | academic1 | EQ-00002, 10:15–11:00 (45 min, valid, booking 9) | 201 | 201 | Pass | table only |
+| 6 | academic1 | start in the past: most recent quarter hour <time>, and a day ago | 422 (field named: <start?>) | 422, names `start` | Pass | table only |
+| 7a | academic1 | EQ-00002, start just under now + 30 days: 2027-01-07 01:00–01:30Z (booking 10), now <time> | 201 | 201 | Pass | table only |
+| 7b | academic1 | start just over now + 30 days: <time> | 422 | 422 | Pass | table only |
+| 8 | academic1 | EQ-00001, 10:30–11:00 straight after booking 7 (10:00–10:30), booking 11 | 201 | 201 | Pass | table only |
+| 9 (first run) | tech1 | EQ-00002 on 15 Dec, with no booking there (my existing booking was on 09 Dec): 13:30–14:30 and 14:30–15:30 | 201 ×2 (bookings 13, 14); later overlaps refused against them | n/a (set-up date mistake) | Note only | table only |
+| 9 (rerun) | tech1 | EQ-00002 on 09 Dec against booking 12 (14:00–15:00): 13:30–14:30, 14:30–15:30, 14:15–14:45, 13:30–15:30, 14:00–15:00, then neighbour 15:00–15:30 | 409 ×5, 201 for the neighbour | 409 ×5, 201 | Pass | table only |
+| 10 | academic1 | Cancelled booking 11 (EQ-00001, 15 Dec 10:30–11:00), then booked the same slot again | Cancel 200 CANCELLED, rebook 201 | Accepted | Pass | table only |
+| 11 | academic1 | Double-clicked Submit on the web booking form | One booking created <feedback seen: n/a> | One booking | Pass | table only |
+| 12 | academic1 and tech1 | Same slot EQ-00001, 14 Dec 10:30–11:00, sent from two Swagger windows a moment apart | One 201, one 409 CONFLICT "Equipment is already booked for part of that time"; one booking in the list | One succeeds, one 409 | Pass (limited, see Notes) | LH05-r12-collision-409.png |
+
+### Summary
+12 rows run, plus two extras, through Swagger and the web booking form. Every row passed: the 30-minute, 8-hour, quarter-hour and 30-day limits all held at the boundary, touching bookings were accepted, real overlaps were refused with 409, and a cancelled slot could be rebooked. No defects found.
 
 ### Notes
+- The first 409 came from a seed booking on EQ-00001 for tomorrow, not a defect. My test slot overlapped it.
+- Row 9 first run used a different date from the existing booking (15 Dec vs 09 Dec), so nothing overlapped. I repeated it against the right booking and it passed.
+- The conflict message ("Equipment is already booked for part of that time") is clear but does not say which time is free (Nielsen 9).
+- Swagger lists the 409 and 403 responses as "Undocumented".
+- Row 12 sent the two requests by hand about a second apart. That tests the overlap check, not true concurrency, so REQ-BOOK-16 (atomic check and insert) is not fully tested.
+- Not covered: timezone offsets (+01:00), daylight-saving changes, bookings that span midnight, and large numbers of simultaneous requests.
 
 
 
