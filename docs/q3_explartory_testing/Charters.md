@@ -59,19 +59,19 @@ The purpose of this document is to design and complete charters for exploratory,
 
 ### Session Details
 - **Date:** 07/12/2026
-- **Start / end / duration:** <15:22> – <17:05> (<n> min)
+- **Start / end / duration:** 15:22 – 17:05 
 - **Build:** e13e8d4
 - **Browser:** Google Chrome 158.0.8127.108, Windows 11
 - **Roles / users:** academic1 (Chrome), tech1 (Incognito), admin1 (second window), logged out (fresh Incognito)
 - **Seed state:** `python -m app.seed --reset` before the session
 - **Tools:** browser UI, Swagger (/docs), DevTools (Application, Network)
-- **Time split:** setup <5> min, testing <63> min, notes <35> min
+- **Time split:** setup 5, min, testing 63, min, notes 35 min
 
 
 | # | Role | What I did | Actual | Expected | Result | Evidence |
 |---|------|-----------|--------|----------|--------|----------|
 | 1 (API) | none | GET /api/equipment, /api/bookings, /api/users | 401 on each | 401 | Pass | LH01-r01-api-logged-out.png |
-| 1 (pages) | none | Opened /equipment, /bookings, /users | <redirect to login?> | Redirect to login | <Pass> | LH01-r01-pages-logged-out.png |
+| 1 (pages) | none | Opened /equipment, /bookings, /users | redirect to login? | Redirect to login | Pass | LH01-r01-pages-logged-out.png |
 | 2 (create) | academic1 | POST /api/equipment {"equipment_id":"EQ-90001","name":"Test Microscope","location":"Lab 2","description":"Row 2 permission check"} | 403 FORBIDDEN, "Role 'academic' is not permitted to perform 'equipment.create'" | 403 | Pass | LH01-r02-create-academic.png |
 | 2 (edit) | academic1 | PATCH /api/equipment/<ID> {"name":"..."} | 403 | 403 | Pass | LH01-r02-edit-academic.png |
 | 2 (delete) | academic1 | DELETE /api/equipment/<ID> | 403 | 403 | Pass | LH01-r02-delete-academic.png |
@@ -133,17 +133,42 @@ The purpose of this document is to design and complete charters for exploratory,
 
 ### Session Details
 - **Date:** 07/12/2026
-- **Start / end / duration:** <21:48> – <:> (<n> min)
+- **Start / end / duration:** <21:48> – <22:55> (<n> min)
 - **Build:** e13e8d4
 - **Browser:** Google Chrome 158.0.8127.108, Windows 11
 - **Roles / users:** academic1 (Chrome), tech1 (Incognito), admin1 (second window), logged out (fresh Incognito)
-- **Seed state:** `python -m app.seed --reset` before the session
+- **Seed state:**fresh seed at the start of the day; LH-01 only made refused (403) writes, so no data changed
 - **Tools:** browser UI, Swagger (/docs), DevTools (Application, Network)
 - **Time split:** setup <> min, testing <> min, notes <> min
 
-### Notes 
+| # | Role | What I did | Actual | Expected | Result | Evidence |
+|---|------|-----------|--------|----------|--------|----------|
+| 1 | academic1 | POST /api/faults, EQ-00001, valid body, severity HIGH | 201, fault 5, status OPEN, reported_by 4, reported_at set | 201, OPEN, reporter and time recorded | Pass | LH02-r01-valid-fault.png |
+| 2 | academic1 | title "" | 422 VALIDATION_ERROR, field title: "String should have at least 3 characters" | 422, names the field | Pass | LH02-r02-empty-title.png |
+| 3 | academic1 | description "" | 422, field description: "String should have at least 10 characters" | 422 | Pass | LH02-r03-empty-description.png |
+| 4a–d | academic1 | title 2, 3, 100, 101 characters | 422, 201, 201, 422 | 422, 201, 201, 422 | Pass | LH02-r04-title-101.png |
+| 4e–h | academic1 | description 9, 10, 1000, 1001 characters | 422, 201, 201, 422 | 422, 201, 201, 422 | Pass | LH02-r04-desc-1001.png |
+| 5 | academic1 | description with quotes, `<script>`, `&`, `<b>` (fault 10) | 201; list page shows the text literally, no script ran, no bold | Saved, shown as plain text | Pass | LH02-r05-special-characters.png |
+| 6 | academic1 | each severity LOW, MEDIUM, HIGH, CRITICAL | 201 each | 201 | Pass | LH02-r06-severities.png |
+| 7 | academic1 | severity "SEVERE" (and "") | 422 | 422 | Pass | LH02-r07-invalid-severity.png |
+| 8 | academic1 | equipment EQ-99999; also "banana" | 404; banana gave 422 | 404 | Pass | LH02-r08-unknown-equipment.png |
+| 9 | academic1 | fault on EQ-00008 (OUT_OF_SERVICE on /equipment) | 201, fault 13 | 201 | Pass | LH02-r09-out-of-service.png |
+| 10 | academic1 | GET /api/faults and web /faults?status=OPEN | Ascending, first <28 Nov 2026 15:07>, last <07 Dec 2026 22:25>, <n> faults; filters returned only matching faults | Oldest first | Pass | LH02-r10-fault-list-order.png |
+| 11 | academic1 | POST /api/faults/13/start and /resolve | 403 FORBIDDEN, "Role 'academic' is not permitted to perform 'fault.update'"; fault 13 still OPEN | 403 | Pass | LH02-r11-academic-status-change.png |
+| 12 | tech1 | fault 5: start, then resolve with notes "Replaced the tray"; fault 11 also resolved (start first) | 200 IN_PROGRESS, then 200 RESOLVED, resolved_by 2, resolved_at set | Each legal step accepted | Pass | LH02-r12-lifecycle.png |
+| 13 | tech1 | /resolve on OPEN (13); /start and /resolve on RESOLVED (5); /start on IN_PROGRESS (12) | 409 each, status unchanged | 409 ILLEGAL_TRANSITION | Pass | LH02-r13-illegal-transition.png |
+| 14 | tech1 | /resolve notes: empty, missing, 4, 1001, 1000, 5 characters; empty notes on OPEN fault 13 | 422, 422, 422, 422, 200, 200; 422 | 422 for the invalid ones, 200 for valid | Pass | LH02-r14-resolution-notes.png |
+| 15 | academic1 | CRITICAL fault on EQ-00002, checked equipment before and after | Status unchanged (<status>) | Equipment status unchanged | Pass | LH02-r15-equipment-unchanged.png |
+
+### Summary
+15 rows run, through Swagger and the web UI. All rows passed: validation, boundaries, escaping, permissions, the lifecycle and the equipment-status rule all behaved as the spec says. 
+
+- One finding: long description overflows the fault list (issue #68).
 
 
+### Notes
+
+accidently resolved row 11 during row 13 prep
 
 ## LH-03 = error messages and feedback
 
