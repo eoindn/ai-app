@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 
@@ -43,6 +44,53 @@ ACTORS: dict[str, tuple[str, Role]] = {
     "academic": ("test_academic", Role.ACADEMIC),
     "academic_other": ("test_academic_other", Role.ACADEMIC),
 }
+
+
+# Tests that fail because of an open defect. Each is marked xfail(strict=True), so CI stays green while the
+# defect is open, and turns red the moment it is fixed (the test passes unexpectedly). When a defect is fixed,
+# delete its lines here in the fix PR. The test files themselves are never changed.
+# pytest escapes non ASCII characters in test IDs, hence the \xe9 style keys.
+# S9 (#38, #39) is not listed: it runs each operation as a subtest, which xfail cannot mark one by one,
+# so CI runs it in its own non blocking job instead.
+_S2 = "tests/q4_nfr/security/test_s2_s3_authentication.py::"
+_S12 = "tests/q4_nfr/security/test_s5_s12_hardening.py::"
+_D1 = "tests/q4_nfr/integrity/test_d1_concurrent_booking.py::"
+_C2 = "tests/q4_nfr/compatibility/test_c1_c2_browsers.py::"
+KNOWN_DEFECTS: dict[str, int] = {
+    _S2 + "test_api_requires_session[POST /api/auth/logout]": 13,
+    _S2 + "test_api_rejects_forged_session_cookie[POST /api/auth/logout]": 13,
+    _S12 + "test_500_carries_request_id_header": 15,
+    _S12 + "test_search_treats_input_as_literal_text[\\xe9quipement]": 16,
+    _S12 + "test_search_treats_input_as_literal_text[\\xc9quipement]": 16,
+    _S12 + "test_search_treats_input_as_literal_text[\\xc9QUIPEMENT]": 16,
+    _D1 + "test_exactly_one_booking_wins[N=20]": 19,
+    _D1 + "test_exactly_one_booking_wins[N=50]": 19,
+    _C2 + "test_c2_mobile_journey[chromium-iPhone 13]": 23,
+    _C2 + "test_c2_mobile_journey[chromium-Pixel 5]": 23,
+    _C2 + "test_c2_page_fits_phone_width[chromium-/bookings-iPhone 13]": 23,
+    _C2 + "test_c2_page_fits_phone_width[chromium-/bookings-Pixel 5]": 23,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/bookings-iPhone 13]": 23,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/bookings-Pixel 5]": 23,
+}
+
+
+# Defects that only show on Linux (they pass on macOS, so a plain strict xfail would fail there).
+LINUX_ONLY_DEFECTS: dict[str, int] = {
+    _C2 + "test_c2_page_fits_phone_width[chromium-/equipment-iPhone 13]": 51,
+    _C2 + "test_c2_page_fits_phone_width[chromium-/equipment-Pixel 5]": 51,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/equipment-iPhone 13]": 51,
+    _C2 + "test_c2_page_fits_phone_width[webkit-/equipment-Pixel 5]": 51,
+}
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    on_linux = sys.platform.startswith("linux")
+    for item in items:
+        issue = KNOWN_DEFECTS.get(item.nodeid)
+        if issue is None and on_linux:
+            issue = LINUX_ONLY_DEFECTS.get(item.nodeid)
+        if issue is not None:
+            item.add_marker(pytest.mark.xfail(strict=True, reason=f"open defect #{issue}"))
 
 
 def pytest_configure(config: pytest.Config) -> None:
