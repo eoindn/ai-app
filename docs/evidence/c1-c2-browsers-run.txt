@@ -1,0 +1,410 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /Users/donnaz/ai app/.venv/bin/python
+rootdir: /Users/donnaz/ai app
+configfile: pyproject.toml
+plugins: platformdirs-4.14.8, locust-2.47.0, playwright-0.10.0, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c1_core_journey[chromium] PASSED [  4%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[chromium-iPhone 13] FAILED [  9%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[chromium-Pixel 5] FAILED [ 14%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/equipment-iPhone 13] PASSED [ 19%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/equipment-Pixel 5] PASSED [ 23%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/bookings-iPhone 13] FAILED [ 28%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/bookings-Pixel 5] FAILED [ 33%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c1_core_journey[firefox] PASSED [ 38%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[firefox-iPhone 13] SKIPPED [ 42%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[firefox-Pixel 5] SKIPPED [ 47%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[firefox-/equipment-iPhone 13] SKIPPED [ 52%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[firefox-/equipment-Pixel 5] SKIPPED [ 57%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[firefox-/bookings-iPhone 13] SKIPPED [ 61%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[firefox-/bookings-Pixel 5] SKIPPED [ 66%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c1_core_journey[webkit] PASSED [ 71%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[webkit-iPhone 13] PASSED [ 76%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[webkit-Pixel 5] PASSED [ 80%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/equipment-iPhone 13] PASSED [ 85%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/equipment-Pixel 5] PASSED [ 90%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/bookings-iPhone 13] FAILED [ 95%]
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/bookings-Pixel 5] FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_c2_mobile_journey[chromium-iPhone 13] __________________
+
+device = 'iPhone 13'
+browser = <Browser type=<BrowserType name=chromium executable_path=/Users/donnaz/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing> version=159.0.8154.6>
+browser_name = 'chromium'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+tmp_path = PosixPath('/private/var/folders/dg/yvjy3y0s1yj4p8jz409qb2m00000gn/T/pytest-of-donnaz/pytest-9/test_c2_mobile_journey_chromiu0')
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    def test_c2_mobile_journey(
+        device: str,
+        browser: Browser,
+        browser_name: str,
+        playwright: Playwright,
+        base_url_live: str,
+        tmp_path: Path,
+    ) -> None:
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+>           journey(page, base_url_live)
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:85: in journey
+    page.get_by_role("button", name="Cancel booking").first.click()
+.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py:11045: in click
+    self._sync(
+.venv/lib/python3.12/site-packages/playwright/_impl/locator.py:222: in click
+    return await self._frame.click(
+.venv/lib/python3.12/site-packages/playwright/_impl/frame.py:587: in click
+    return await self._channel.click(
+.venv/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x10640c6e0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x105f99c60>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("button", name="Cancel booking").first
+E               - locator resolved to <button type="submit" class="secondary" aria-label="Cancel booking 2">Cancel</button>
+E             - attempting click action
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - <td>Compatibility test</td> intercepts pointer events
+E               - retrying click action
+E               - waiting 20ms
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+E               - done scrolling
+E               - <td>Compatibility test</td> from <tr>…</tr> subtree intercepts pointer events
+E             2 × retrying click action
+E                 - waiting 100ms
+E                 - waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E             14 × retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <td>Compatibility test</td> intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <td>Compatibility test</td> from <tr>…</tr> subtree intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E             - retrying click action
+E               - waiting 500ms
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+E               - done scrolling
+E               - <td>Compatibility test</td> intercepts pointer events
+E             - retrying click action
+E               - waiting 500ms
+
+.venv/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: TimeoutError
+___________________ test_c2_mobile_journey[chromium-Pixel 5] ___________________
+
+device = 'Pixel 5'
+browser = <Browser type=<BrowserType name=chromium executable_path=/Users/donnaz/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing> version=159.0.8154.6>
+browser_name = 'chromium'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+tmp_path = PosixPath('/private/var/folders/dg/yvjy3y0s1yj4p8jz409qb2m00000gn/T/pytest-of-donnaz/pytest-9/test_c2_mobile_journey_chromiu1')
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    def test_c2_mobile_journey(
+        device: str,
+        browser: Browser,
+        browser_name: str,
+        playwright: Playwright,
+        base_url_live: str,
+        tmp_path: Path,
+    ) -> None:
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+>           journey(page, base_url_live)
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:85: in journey
+    page.get_by_role("button", name="Cancel booking").first.click()
+.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py:11045: in click
+    self._sync(
+.venv/lib/python3.12/site-packages/playwright/_impl/locator.py:222: in click
+    return await self._frame.click(
+.venv/lib/python3.12/site-packages/playwright/_impl/frame.py:587: in click
+    return await self._channel.click(
+.venv/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x10640f980>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x105f99c60>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("button", name="Cancel booking").first
+E               - locator resolved to <button type="submit" class="secondary" aria-label="Cancel booking 2">Cancel</button>
+E             - attempting click action
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - <td>Compatibility test</td> intercepts pointer events
+E               - retrying click action
+E               - waiting 20ms
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+E               - done scrolling
+E               - <td>Compatibility test</td> from <tr>…</tr> subtree intercepts pointer events
+E             2 × retrying click action
+E                 - waiting 100ms
+E                 - waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E             14 × retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <td>Compatibility test</td> intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <td>Compatibility test</td> from <tr>…</tr> subtree intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E                - retrying click action
+E                  - waiting 500ms
+E                  - waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - <button type="submit" class="link-button">Log out</button> from <header class="site-header">…</header> subtree intercepts pointer events
+E             - retrying click action
+E               - waiting 500ms
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+E               - done scrolling
+E               - <td>Compatibility test</td> intercepts pointer events
+E             - retrying click action
+E               - waiting 500ms
+
+.venv/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: TimeoutError
+_________ test_c2_page_fits_phone_width[chromium-/bookings-iPhone 13] __________
+
+device = 'iPhone 13', path = '/bookings'
+browser = <Browser type=<BrowserType name=chromium executable_path=/Users/donnaz/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing> version=159.0.8154.6>
+browser_name = 'chromium'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    @pytest.mark.parametrize("path", ["/equipment", "/bookings"])
+    def test_c2_page_fits_phone_width(
+        device: str, path: str, browser: Browser, browser_name: str, playwright: Playwright, base_url_live: str
+    ) -> None:
+        """WCAG 2.2 SC 1.4.10 Reflow: no sideways scrolling. Compared with the real device width,
+        because Chromium widens innerWidth to fit oversized content and would hide the overflow."""
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        screen = playwright.devices[device]["viewport"]["width"]
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+            page.goto(f"{base_url_live}/login")
+            page.get_by_label("Username").fill("c1_academic")
+            page.get_by_label("Password").fill(TEST_PASSWORD)
+            page.get_by_role("button", name="Log in").click()
+            page.goto(f"{base_url_live}{path}")
+            width = page.evaluate("document.documentElement.scrollWidth")
+>           assert width <= screen, f"{device} {path}: content is {width}px wide on a {screen}px screen"
+E           AssertionError: iPhone 13 /bookings: content is 565px wide on a 390px screen
+E           assert 565 <= 390
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:134: AssertionError
+__________ test_c2_page_fits_phone_width[chromium-/bookings-Pixel 5] ___________
+
+device = 'Pixel 5', path = '/bookings'
+browser = <Browser type=<BrowserType name=chromium executable_path=/Users/donnaz/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing> version=159.0.8154.6>
+browser_name = 'chromium'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    @pytest.mark.parametrize("path", ["/equipment", "/bookings"])
+    def test_c2_page_fits_phone_width(
+        device: str, path: str, browser: Browser, browser_name: str, playwright: Playwright, base_url_live: str
+    ) -> None:
+        """WCAG 2.2 SC 1.4.10 Reflow: no sideways scrolling. Compared with the real device width,
+        because Chromium widens innerWidth to fit oversized content and would hide the overflow."""
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        screen = playwright.devices[device]["viewport"]["width"]
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+            page.goto(f"{base_url_live}/login")
+            page.get_by_label("Username").fill("c1_academic")
+            page.get_by_label("Password").fill(TEST_PASSWORD)
+            page.get_by_role("button", name="Log in").click()
+            page.goto(f"{base_url_live}{path}")
+            width = page.evaluate("document.documentElement.scrollWidth")
+>           assert width <= screen, f"{device} {path}: content is {width}px wide on a {screen}px screen"
+E           AssertionError: Pixel 5 /bookings: content is 565px wide on a 393px screen
+E           assert 565 <= 393
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:134: AssertionError
+__________ test_c2_page_fits_phone_width[webkit-/bookings-iPhone 13] ___________
+
+device = 'iPhone 13', path = '/bookings'
+browser = <Browser type=<BrowserType name=webkit executable_path=/Users/donnaz/Library/Caches/ms-playwright/webkit-2388/pw_run.sh> version=27.2>
+browser_name = 'webkit'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    @pytest.mark.parametrize("path", ["/equipment", "/bookings"])
+    def test_c2_page_fits_phone_width(
+        device: str, path: str, browser: Browser, browser_name: str, playwright: Playwright, base_url_live: str
+    ) -> None:
+        """WCAG 2.2 SC 1.4.10 Reflow: no sideways scrolling. Compared with the real device width,
+        because Chromium widens innerWidth to fit oversized content and would hide the overflow."""
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        screen = playwright.devices[device]["viewport"]["width"]
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+            page.goto(f"{base_url_live}/login")
+            page.get_by_label("Username").fill("c1_academic")
+            page.get_by_label("Password").fill(TEST_PASSWORD)
+            page.get_by_role("button", name="Log in").click()
+            page.goto(f"{base_url_live}{path}")
+            width = page.evaluate("document.documentElement.scrollWidth")
+>           assert width <= screen, f"{device} {path}: content is {width}px wide on a {screen}px screen"
+E           AssertionError: iPhone 13 /bookings: content is 565px wide on a 390px screen
+E           assert 565 <= 390
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:134: AssertionError
+___________ test_c2_page_fits_phone_width[webkit-/bookings-Pixel 5] ____________
+
+device = 'Pixel 5', path = '/bookings'
+browser = <Browser type=<BrowserType name=webkit executable_path=/Users/donnaz/Library/Caches/ms-playwright/webkit-2388/pw_run.sh> version=27.2>
+browser_name = 'webkit'
+playwright = <Playwright type=Playwright guid=Playwright>
+base_url_live = 'http://127.0.0.1:56977'
+
+    @pytest.mark.parametrize("device", ["iPhone 13", "Pixel 5"])
+    @pytest.mark.parametrize("path", ["/equipment", "/bookings"])
+    def test_c2_page_fits_phone_width(
+        device: str, path: str, browser: Browser, browser_name: str, playwright: Playwright, base_url_live: str
+    ) -> None:
+        """WCAG 2.2 SC 1.4.10 Reflow: no sideways scrolling. Compared with the real device width,
+        because Chromium widens innerWidth to fit oversized content and would hide the overflow."""
+        if browser_name == "firefox":
+            pytest.skip("Firefox does not support mobile device emulation")
+        screen = playwright.devices[device]["viewport"]["width"]
+        context = browser.new_context(**playwright.devices[device])
+        page = context.new_page()
+        try:
+            page.goto(f"{base_url_live}/login")
+            page.get_by_label("Username").fill("c1_academic")
+            page.get_by_label("Password").fill(TEST_PASSWORD)
+            page.get_by_role("button", name="Log in").click()
+            page.goto(f"{base_url_live}{path}")
+            width = page.evaluate("document.documentElement.scrollWidth")
+>           assert width <= screen, f"{device} {path}: content is {width}px wide on a {screen}px screen"
+E           AssertionError: Pixel 5 /bookings: content is 565px wide on a 393px screen
+E           assert 565 <= 393
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py:134: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/donnaz/ai app/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c1_core_journey[chromium]
+  /Users/donnaz/ai app/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[chromium-iPhone 13]
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_mobile_journey[chromium-Pixel 5]
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/bookings-iPhone 13]
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[chromium-/bookings-Pixel 5]
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/bookings-iPhone 13]
+FAILED tests/q4_nfr/compatibility/test_c1_c2_browsers.py::test_c2_page_fits_phone_width[webkit-/bookings-Pixel 5]
+======== 6 failed, 9 passed, 6 skipped, 2 warnings in 78.68s (0:01:18) =========
