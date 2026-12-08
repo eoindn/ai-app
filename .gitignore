@@ -8,6 +8,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+coverage.xml
 
 
 # AI tooling and coursework notes, kept locally only
