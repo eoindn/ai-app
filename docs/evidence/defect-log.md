@@ -11,6 +11,8 @@ Summary of defects found by Q4 testing. Full details, evidence and root cause ar
 | [#23](https://github.com/eoindn/ai-app/issues/23) | Bookings table overflows phone screens; Cancel unreachable in Chrome | None in SPEC (WCAG 2.2 SC 1.4.10; blocks REQ-BOOK-13 on phones) | Medium | C2 mobile tests | `f8a731f` | Open | | `test_c1_c2_browsers.py::test_c2_page_fits_phone_width` (`/bookings` cases) |
 | [#38](https://github.com/eoindn/ai-app/issues/38) | Integer IDs of 2^63 or more crash the API with 500 | REQ-DATA-04, REQ-INV-08 | Low | S9 Schemathesis fuzzing | `b3570b5` | Open | | `test_s9_fuzzing.py::test_s9_no_server_error` (12 operations) |
 | [#39](https://github.com/eoindn/ai-app/issues/39) | Valid passwords over 72 bytes crash user creation with 500 | REQ-DATA-04, REQ-ROLE-04 | Medium | S9 Schemathesis fuzzing | `b3570b5` | Open: team to decide byte limit or pre hash | | `test_s9_fuzzing.py::test_s9_no_server_error[POST /api/users]` |
+| [#50](https://github.com/eoindn/ai-app/issues/50) | App cannot start on Windows: `Europe/London` time zone not found (`tzdata` missing) | None direct (C3) | Medium | C3 CI platform matrix, run 47658825118 | `20b8501` | Open | | CI jobs `Platform matrix (windows-latest, *)` |
+| [#51](https://github.com/eoindn/ai-app/issues/51) | `/equipment` overflows phone width on Linux in Chromium and WebKit | None in SPEC (WCAG 2.2 SC 1.4.10) | Low | C2 in CI on Linux, run 47658825118 | `20b8501` | Open | | `test_c1_c2_browsers.py::test_c2_page_fits_phone_width` (`/equipment` cases, Linux) |
 
 ## Status key
 Open → Triaged (team agreed severity and owner) → In fix (`fix/` branch) → Fixed (PR merged, regression test passes) → Closed
