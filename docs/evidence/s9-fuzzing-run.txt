@@ -1,0 +1,46 @@
+S9 Schemathesis fuzzing run, 2026-12-03, commit b3570b5, schemathesis 4.34.4, hypothesis derandomised, 50 examples per operation
+Command: pytest tests/q4_nfr/security/test_s9_fuzzing.py
+
+  | E       ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+  | E           curl -X POST -H 'Content-Type: application/json' -d '{"display_name": "\u0001\u000f\\\udaef\udceb\u0004\u00b6\ud8af\udc65\u009a\u00c7<\ud919\udd25U0\u0091\u00a4\u0001", "role": "admin", "username": "001", "password": "[Filtered]"}' http://testserver/api/users
+OverflowError: Python int too large to convert to SQLite INTEGER
+curl -X GET 'http://testserver/api/equipment?q=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&status=AVAILABLE&limit=50&offset=9223372036854775808'
+curl -X GET http://testserver/api/bookings/9223372036854775808
+curl -X POST http://testserver/api/bookings/9223372036854775808/cancel
+curl -X GET http://testserver/api/faults/9223372036854775808
+curl -X POST http://testserver/api/faults/9223372036854775808/start
+curl -X POST -H 'Content-Type: application/json' -d '{"resolution_notes": "00000"}' http://testserver/api/faults/9223372036854775808/resolve
+curl -X GET 'http://testserver/api/maintenance?status=SCHEDULED&equipment_id=&assigned_technician_id=9223372036854775808&overdue=true'
+curl -X GET http://testserver/api/maintenance/9223372036854775808
+curl -X POST -H 'Content-Type: application/json' -d '{"assigned_technician_id": 0}' http://testserver/api/maintenance/9223372036854775808/assign
+curl -X POST http://testserver/api/maintenance/9223372036854775808/start
+curl -X POST -H 'Content-Type: application/json' -d '{"completion_notes": ""}' http://testserver/api/maintenance/9223372036854775808/complete
+curl -X POST http://testserver/api/maintenance/9223372036854775808/cancel
+PASSED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error
+PASSED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/users]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[GET /api/equipment]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[GET /api/bookings/{booking_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/bookings/{booking_id}/cancel]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[GET /api/faults/{fault_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/faults/{fault_id}/start]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/faults/{fault_id}/resolve]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[GET /api/maintenance]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[GET /api/maintenance/{task_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/maintenance/{task_id}/assign]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/maintenance/{task_id}/start]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/maintenance/{task_id}/complete]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_no_server_error[POST /api/maintenance/{task_id}/cancel]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[GET /api/equipment]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[GET /api/bookings/{booking_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/bookings/{booking_id}/cancel]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[GET /api/faults/{fault_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/faults/{fault_id}/start]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/faults/{fault_id}/resolve]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[GET /api/maintenance]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[GET /api/maintenance/{task_id}]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/maintenance/{task_id}/assign]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/maintenance/{task_id}/start]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/maintenance/{task_id}/complete]
+SUBFAILED tests/q4_nfr/security/test_s9_fuzzing.py::test_s9_response_matches_schema[POST /api/maintenance/{task_id}/cancel]
+25 failed, 2 passed, 1 warning, 39 subtests passed in 54.43s

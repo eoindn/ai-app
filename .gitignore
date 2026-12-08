@@ -8,4 +8,15 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+
+
+# AI tooling and coursework notes, kept locally only
+CLAUDE.md
 PROMPTS.md
+.claude/
+docs/brief.pdf
+docs/BRIEF-CHEATSHEET.md
+docs/Q4-GUIDE.md
+*.pdf
+!docs/evidence/**/*.pdf
+*.code-workspace
