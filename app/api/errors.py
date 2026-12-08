@@ -88,8 +88,14 @@ def install_error_handlers(
 
     @app.exception_handler(Exception)
     async def _unexpected(request: Request, exc: Exception) -> Response:
+        """REQ-DATA-04, REQ-DATA-06.
+
+        This handler runs in ServerErrorMiddleware, outside RequestContextMiddleware,
+        so the X-Request-ID header must be set here.
+        """
         log_exception("unhandled_exception", route=request.url.path)
         request_id = getattr(request.state, "request_id", None)
         body = error_body("INTERNAL_ERROR", "An unexpected error occurred")
         body["error"]["request_id"] = request_id
-        return JSONResponse(body, status_code=500)
+        headers = {"X-Request-ID": request_id} if request_id else None
+        return JSONResponse(body, status_code=500, headers=headers)
