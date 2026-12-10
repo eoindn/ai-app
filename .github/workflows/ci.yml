@@ -53,7 +53,6 @@ jobs:
           pytest -v -rxX --junitxml=test-results.xml
           --ignore=tests/q4_nfr/compatibility
           --deselect tests/q4_nfr/security/test_s9_fuzzing.py
-          --cov=app --cov-report=term-missing --cov-report=xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
