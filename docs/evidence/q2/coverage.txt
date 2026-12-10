@@ -1,0 +1,45 @@
+Q2 integration test coverage (line + branch), measured 2026-11-27T17:51Z
+Command: pytest tests/q2_integration --cov=app --cov-branch   (pytest-cov 7.1.0, coverage 7.17.5, Python 3.12.10, Windows 11)
+Git commit: 2b79be4 + uncommitted Q2 test files
+Result: 106 passed, 1 warning in 300.15s (0:05:00)
+
+Name                              Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------
+app\api\deps.py                      38      0      4      0   100%
+app\api\errors.py                    53      7     12      2    80%   51, 63-66, 86-87
+app\api\mappers.py                   13      0      0      0   100%
+app\api\routes.py                   142     23      0      0    84%   97, 103-104, 120-121, 144-145, 151-152, 228, 236, 285-289, 302-303, 325, 341-342, 358-367
+app\api\schemas.py                  158      6      8      2    93%   96-99, 127, 131
+app\clock.py                         19      2      2      1    86%   17, 31
+app\config.py                        10      1      0      0    90%   17
+app\db.py                            37      1      8      1    96%   29
+app\domain\booking.py                44      1     16      1    97%   34
+app\domain\enums.py                  45      0      0      0   100%
+app\domain\errors.py                 21      0      0      0   100%
+app\domain\faults.py                 11      1      2      1    85%   21
+app\domain\maintenance.py            24      5      4      2    75%   27, 38-39, 45, 50
+app\domain\permissions.py            35      0      2      0   100%
+app\domain\status.py                 31      3     10      2    88%   50, 55, 61
+app\domain\timeutil.py               12      4      4      1    56%   14, 20-22
+app\logging.py                       75      2     14      2    96%   37->39, 82-83
+app\main.py                          52     10      6      2    76%   34, 53-58, 72-74
+app\repositories\bookings.py         23      0      2      0   100%
+app\repositories\equipment.py        42     18      8      0    48%   17, 29-45, 49-52, 56-58
+app\repositories\faults.py           20      1      6      3    85%   29->31, 32, 33->35
+app\repositories\maintenance.py      20      8      6      0    46%   28-35
+app\repositories\models.py           90      0      0      0   100%
+app\repositories\users.py            28      7      2      0    70%   23-26, 30-32
+app\seed.py                          77     77      8      0     0%   7-241
+app\services\auth.py                 50      6     14      5    83%   31, 39-40, 44-45, 66->exit, 79
+app\services\bookings.py             79      0     20      0   100%
+app\services\context.py               9      0      0      0   100%
+app\services\equipment.py           101     24     34      3    73%   42-43, 58, 80-92, 97-105, 162, 192
+app\services\faults.py               43      5      2      1    87%   54-57, 65
+app\services\maintenance.py          89     26     12      2    68%   31, 79-85, 92, 98-106, 149-151, 157-161
+app\services\reports.py              57     17      4      0    66%   58-63, 74-90
+app\services\users.py                21      9      2      0    52%   18-19, 24, 31-45
+app\web\routes.py                   334    239     50      0    25%   77-79, 87, 91-93, 99-108, 112-114, 118-135, 139-141, 146-147, 151-152, 156-159, 167-169, 174-191, 196-199, 207-219, 234-247, 264-267, 272-289, 293-313, 320-325, 338-358, 365-373, 380-390, 397-403, 408-413, 420-439, 446-459, 469-473, 480-498, 506-509, 514-529, 536-555, 562-574, 581-584, 588-601, 608-623, 630-651, 659-660, 665-683
+-----------------------------------------------------------------------------
+TOTAL                              1903    503    262     31    70%
+
+6 empty files skipped.
