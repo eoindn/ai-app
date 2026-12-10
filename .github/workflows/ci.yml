@@ -53,11 +53,14 @@ jobs:
           pytest -v -rxX --junitxml=test-results.xml
           --ignore=tests/q4_nfr/compatibility
           --deselect tests/q4_nfr/security/test_s9_fuzzing.py
+          --cov=app --cov-report=term-missing --cov-report=xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-results
-          path: test-results.xml
+          path: |
+            test-results.xml
+            coverage.xml
 
   # Q4 S4 and S8: dependency CVEs and insecure code patterns. Blocking.
   security-scan:
