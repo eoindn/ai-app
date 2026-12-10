@@ -1,0 +1,320 @@
+{
+  "baseline_seconds": 149.7,
+  "mutants": [
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L15: 15 -> 16",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: And -> Or",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L33: Or -> And",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L34: delete raise",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L36: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L38: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L39: LtE -> Lt",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L40: delete raise",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L42: Lt -> LtE",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L43: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L44: Gt -> GtE",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L45: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L46: Lt -> LtE",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L47: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L48: Gt -> GtE",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L49: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L54: And -> Or",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L64: And -> Or",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L69: LtE -> Lt",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L12: 30 -> 31",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L13: 8 -> 9",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L14: 30 -> 31",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: 0 -> 1",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L64: In -> NotIn",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: 0 -> 1",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L28: 0 -> 1",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L69: Lt -> LtE",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L54: Lt -> LtE",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L89: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L54: Lt -> LtE",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L102: And -> Or",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L59: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L101: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L103: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L64: In -> NotIn",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L113: And -> Or",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L112: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L114: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L115: NotEq -> Eq",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L102: NotEq -> Eq",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L44: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L113: NotEq -> Eq",
+      "status": "killed"
+    },
+    {
+      "file": "app/domain/booking.py",
+      "mutation": "L59: And -> Or",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L116: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L118: GtE -> Gt",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L119: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L45: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L51: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L66: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L136: Or -> And",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L136: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/services/bookings.py",
+      "mutation": "L84: delete raise",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L27: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L38: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L28: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L46: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L47: Eq -> NotEq",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L48: Gt -> GtE",
+      "status": "killed"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L29: Lt -> LtE",
+      "status": "SURVIVED"
+    },
+    {
+      "file": "app/repositories/bookings.py",
+      "mutation": "L30: Gt -> GtE",
+      "status": "SURVIVED"
+    }
+  ]
+}
