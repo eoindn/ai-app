@@ -8,9 +8,11 @@ Jinja2==3.1.6
 python-multipart==0.0.34
 bcrypt==5.0.0
 prometheus-fastapi-instrumentator==8.1.0
+tzdata==2026.6  # IANA zones for ZoneInfo on Windows, which has no system tz database (#50)
 # Dev / quality
 httpx==0.28.1
 pytest==9.2.0
+pytest-cov==7.1.0
 ruff==0.17.6
 mypy==2.4.1
 pip-audit==2.10.1
