@@ -52,13 +52,13 @@ Accessibility (axe, WCAG 2.2 AA) is **Q3**, not Q4, so it is out of scope here.
 | Priority | Before testing | After testing |
 |---|---|---|
 | Critical | 2 (S1, D1) | 0 |
-| High | 6 | 4 (S9, P1, D1, C2) |
-| Medium | 12 | 9 |
+| High | 6 | 5 (S1, S9, P1, D1, C2) |
+| Medium | 13 | 9 |
 | Low | 4 | 11 |
 
 Testing moved risk in both directions. Most risks fell because repeatable passes lowered their likelihood, and the
 two Critical risks dropped to High or below. Three rose because defects were found (S9, C2, and P1 under bursts).
-The four High risks left are the input to the release decision.
+The five High risks left are the input to the release decision.
 
 ## 3. Balance of effort
 
